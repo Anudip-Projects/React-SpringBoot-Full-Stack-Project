@@ -1,0 +1,55 @@
+nav {
+  background-color: antiquewhite;
+  padding: 20px;
+  margin: 10px;
+}
+
+#mydiv {
+  background-color: aqua;
+}
+
+.landing-page {
+  background: white url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRJ9SsA3t8Km7-isUhJznrQN8P__20pGOvmbA&s');
+
+  background-size: cover;
+
+  height: 100vh;
+  color: pink;
+}
+
+.wrapper {
+  height: 100%
+}
+
+.content {
+  display: flex;
+  /* Enable flexbox */
+  flex-direction: column;
+  /* Stack the elements vertically */
+  justify-content: center;
+  /* Center vertically */
+  align-items: center;
+  /* Center horizontally */
+  text-align: center;
+  /* Ensure text inside elements is centered */
+  height: 100vh;
+  /* Full viewport height */
+  padding: 0 1rem;
+  /* Horizontal padding equivalent to px-3 */
+}
+
+h3 {
+  margin: 0;
+  /* Optional: Remove default margin from h3 */
+  font-size: 2rem;
+  /* Optional: Increase font size for heading */
+}
+
+p {
+  margin: 0;
+  /* Optional: Remove default margin from p */
+  padding-left: 1rem;
+  /* Optional: Additional padding for the paragraph */
+  padding-right: 1rem;
+  /* Optional: Additional padding for the paragraph */
+}

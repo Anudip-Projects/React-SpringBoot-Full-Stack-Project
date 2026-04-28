@@ -1,0 +1,445 @@
+Sp Boot Backend code
+--------------------
+1. import shared  project into eclipse
+2. update appl.prop file : username and password
+
+3. create databse
+mysql> create database bigbasket;
+Query OK, 1 row affected (0.07 sec)
+
+create react proj -Bigbasket
+			create fist app in React  => npx create-react-app first-app
+
+edit the App.js : make it simple code
+
+----------------
+
+//import './App.css';
+import React from "react";
+
+function App() {
+  return (
+    <React.Fragment>
+      <h2>App Coomponent</h2>
+    </React.Fragment>
+  );
+}
+
+export default App;
+
+----------------------
+
+
+Install Bootstrap and Font Awesome
+------------------------------------
+npm install bootstrap
+
+
+import below statement into index.js file
+--------------------------------------------
+import "bootstrap/dist/css/bootstrap.min.css";
+import "bootstrap/dist/js/bootstrap.bundle.min";
+
+Install React Router DOM
+---------------------------------
+npm install react-router-dom
+
+Install Axios
+---------------
+npm install axios
+
+
+font awespme
+----------------
+npm install --save @fortawesome/fontawesome-svg-core
+npm install --save @fortawesome/free-solid-svg-icons
+npm install --save @fortawesome/react-fontawesome
+
+
+impoer below
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { faRightToBracket, faUserPlus } from '@fortawesome/free-solid-svg-icons';
+
+
+
+components fold
+layout
+	=>navBar
+	=>home
+
+products
+	=> product-list
+	=> product-admin
+	=> create-product
+	=> update-product
+
+user 
+	=> UserLogin
+	=> UserRegister
+
+
+
+update App.js :: Add router code in app.js
+-------------------------------------------
+
+//import './App.css';
+import React from "react";
+import NavBar from "./components/layout/NavBar";
+import Home from "./components/layout/Home";
+import About from "./components/layout/About";
+import { Route, BrowserRouter as Router, Routes } from "react-router-dom";
+import ProductList from "./components/product/ProductList";
+import UserList from "./components/User/UserList";
+
+
+function App() {
+  return (
+    <React.Fragment>
+      <Router>
+      <NavBar />
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/about" element={<About />} />
+          <Route path="/products/list" element={<ProductList />} />
+          <Route path="/users/list" element={<UserList />} />
+                
+        </Routes>
+      </Router>
+     
+    </React.Fragment>
+  );
+}
+
+export default App;
+
+-----------------------
+
+
+next go to offici website of Bootstrap
+search here for NavBar..copy it and paset in NavBar.js
+next update NavBar.js file with some changes..
+		1. replace class with className
+		2. replace anchor tag with Link tag , also import Link tag it
+		3. replace href with to
+
+
+update the above changes in navbar.js 
+
+
+Add below as it is code in Home.js
+==================================
+<React.Fragment>
+      <div className="landing-page">
+        <div className="wrapper">
+          <div className="content">
+            <h3>React Routing</h3>
+            <p lead px-3>
+              Lorem ipsum dolor sit amet consectetur adipisicing elit. Officia
+              quibusdam iste quo alias?Lorem ipsum, dolor sit amet consectetur
+              adipisicing elit. At, nam aut.
+            </p>
+          </div>
+        </div>
+      </div>
+    </React.Fragment>
+===========================
+
+App.css
+=======
+++++++++++++++++++++
+nav {
+  background-color: antiquewhite;
+  padding: 20px;
+  margin: 10px;
+}
+
+#mydiv {
+  background-color: aqua;
+}
+
+.landing-page {
+  background: white url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRJ9SsA3t8Km7-isUhJznrQN8P__20pGOvmbA&s');
+
+  background-size: cover;
+
+  height: 100vh;
+  color: pink;
+}
+
+.wrapper {
+  height: 100%
+}
+
+.content {
+  display: flex;
+  /* Enable flexbox */
+  flex-direction: column;
+  /* Stack the elements vertically */
+  justify-content: center;
+  /* Center vertically */
+  align-items: center;
+  /* Center horizontally */
+  text-align: center;
+  /* Ensure text inside elements is centered */
+  height: 100vh;
+  /* Full viewport height */
+  padding: 0 1rem;
+  /* Horizontal padding equivalent to px-3 */
+}
+
+h3 {
+  margin: 0;
+  /* Optional: Remove default margin from h3 */
+  font-size: 2rem;
+  /* Optional: Increase font size for heading */
+}
+
+p {
+  margin: 0;
+  /* Optional: Remove default margin from p */
+  padding-left: 1rem;
+  /* Optional: Additional padding for the paragraph */
+  padding-right: 1rem;
+  /* Optional: Additional padding for the paragraph */
+}
+++++++++++++++++++++++++++++++++
+
+
+
+createProduct.js  :: write code
+				here add upload image code from bs => search for forms-file upload
+updateProduct.js  :: write code
+
+form binding code
+-------------------
+					    name="name"
+                                            value={state.Product.name}
+                                            onChange={updateInput}
+						
+						//   name="image"
+                                              value={state.Product.image}
+                                              onChange={updateImage}	
+
+let updateImage = (e) => {
+        setState((prevState) => ({
+            Product: {
+                ...prevState,
+           image  : e.target.files[0]
+           }
+        }))
+    }
+
+
+
+
+npm install axios
+
+closeley look here at code..
+
+
+useNavigate hook
+
+gos to admin page
+
+add below template code
++++++++++++++++++++++++++++++=
+<React.Fragment>
+            <div className="container">
+                <div className="row">
+                    <div className="col">
+                        <h3>Create a Product</h3>
+                        <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Velit nihil quia quasi, voluptas ipsum quam illo nostrum porro, neque unde dolore, expedita labore.</p>
+                    </div>
+                </div>
+
+                <div className="row mt-4">
+                    <div className="col-md-9">
+                        <table className="table table-hover table-striped text-center ">
+                            <thead className="bg-black text-white fw-bold ">
+                                <tr>
+                                    <th>SNO</th>
+                                    <th>Product</th>
+                                    <th>Name</th>
+                                    <th>Price</th>
+                                    <th>Qty</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {/* Your table rows go here */}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </React.Fragment>
+    )
+
++++++++++++++++++++++++
+
+add create button on top
+add update and delete button
+
+updateProduct.js
+
+useParams() hooks
+
+updateProd some problem
+
+deleteProduct
+
+##########################################
+Image Functionality code
+
+ const updateImage = async (e) => {
+        let imageFile = e.target.files[0]; // Get the selected file
+        if (!imageFile) return;
+    
+        try {
+          let base64Image = await convertBase64String(imageFile);
+          setState((prevState) => ({
+            product: {
+              ...prevState.product,
+              image: base64Image
+            }
+          }));
+          console.log("Base64 Image:", base64Image); // Debugging
+        } catch (error) {
+          console.error("Image Conversion Error:", error);
+        }
+      };
+    
+      // Converts image file to Base64 using a Promise
+      const convertBase64String = (imageFile) => {
+        return new Promise((resolve, reject) => {
+          let fileReader = new FileReader();
+    
+          fileReader.onload = () => resolve(fileReader.result); // Resolve with base64 string
+          fileReader.onerror = () => reject("Error converting image to Base64");
+    
+          fileReader.readAsDataURL(imageFile); // Convert file to Base64
+        });
+    };
+   
+#################################################
+++++++++++++++++++++++++++++++
+Form Validataion in Project
+
+let  textRegex = /^[A-Za-z\s.'-]{2,50}$/;
+const passwordRegex = /^(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/;
+let emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+
+update functionality
+Delete ...........
+Image Store..
+Display Image..
+
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Form Validation 
+-----------------
+AdminRegister.js
+AdminLogin.js
+
+
+collect Login.js code from existing practice appl
+edit it...
+	take one more useState for errors state
+	
+	submit => call Login() function....call ValidateForm() function
+
+	Below comman code for validateForm() code
+	
+	 let validateForm = () => {
+        let tempError = {}
+            let { username, password , cfmPassword,  email} = state.user
+        
+        if (!username.trim())
+            tempError.username = "username is required"
+        
+        const passwordRegex = /^(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/;
+        if (!password)
+            tempError.password = "password is required"
+        else if (!passwordRegex.test(password))
+            tempError.password = "Password is Invalid"
+        
+        if (!cfmPassword)
+            tempError.cfmPassword = "Confirm password is empty"
+        else if (!(password === cfmPassword))
+            tempError.cfmPassword = "password is not matching"
+        
+        setErrors(tempError)
+
+        return Object.keys(tempError).length === 0;            
+    }
+
+
+
+below comman code for Register Page
+
+ let validateForm = () => {
+        let tempError = {}
+            let { username, userEmail, password , cfmPassword,  role} = state.user
+        
+        if (!username.trim())
+            tempError.username = "username is required"
+        
+        
+
+        let emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!userEmail)
+            tempError.userEmail = "email is required"
+        else if (!emailRegex.test(userEmail))
+            tempError.userEmail = "Email is Invalid"            
+            
+        const passwordRegex = /^(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/;
+        if (!password)
+            tempError.password = "password is required"
+        else if (!passwordRegex.test(password))
+            tempError.password = "Password is Invalid"
+        
+        if (!cfmPassword)
+            tempError.cfmPassword = "Confirm password is empty"
+        else if (!(password === cfmPassword))
+            tempError.cfmPassword="password is not matching"
+
+
+            
+        setErrors(tempError)
+
+        return Object.keys(tempError).length === 0;
+            
+    }
+
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+
+
+youtube Learning....proj
+	search...filter...sort
+	StudentList sample code..
+
+
+======================================================
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
